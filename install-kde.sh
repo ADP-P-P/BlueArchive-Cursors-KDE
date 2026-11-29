@@ -5,7 +5,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 KDE_DIR="${SCRIPT_DIR}/kde"
 THEMES=("BlueArchive" "BlueArchive-Mini" "BlueArchive-Millennium")
 
-TARGET_DIR="${HOME}/.local/share/icons"
+TARGET_DIR="${HOME}/.icons"
 UNINSTALL=0
 
 usage() {
@@ -18,7 +18,7 @@ Install or uninstall the Blue Archive KDE Plasma Xcursor themes:
   - BlueArchive-Millennium
 
 Options:
-  --system     Install into /usr/share/icons/ instead of ~/.local/share/icons/
+  --system     Install into /usr/share/icons/ instead of ~/.icons/
   --uninstall  Remove installed themes from the target icons directory
   -h, --help   Show this help message
 EOF

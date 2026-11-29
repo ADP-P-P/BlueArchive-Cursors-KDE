@@ -14,7 +14,7 @@ This repository is the KDE Plasma / XCursor port of [`makipom/BlueArchive-Cursor
    ```bash
    ./install-kde.sh
    ```
-   Or manually copy `kde/BlueArchive`, `kde/BlueArchive-Mini`, and `kde/BlueArchive-Millennium` into `~/.local/share/icons/` (or pass `--system` to install to `/usr/share/icons/`).
+   Or manually copy `kde/BlueArchive`, `kde/BlueArchive-Mini`, and `kde/BlueArchive-Millennium` into `~/.icons/` (or pass `--system` to install to `/usr/share/icons/`).
    Use `./install-kde.sh --uninstall` to remove them.
 2. Select the theme in **KDE System Settings → Appearance / Colors & Themes → Cursors**, or apply from the terminal:
    ```bash

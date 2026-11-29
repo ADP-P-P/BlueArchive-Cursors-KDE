@@ -14,7 +14,7 @@
    ```bash
    ./install-kde.sh
    ```
-   也可手动将 `kde/BlueArchive`、`kde/BlueArchive-Mini`、`kde/BlueArchive-Millennium` 复制到 `~/.local/share/icons/`（如需系统级安装到 `/usr/share/icons/`，可加 `--system` 参数；卸载使用 `./install-kde.sh --uninstall`）。
+   也可手动将 `kde/BlueArchive`、`kde/BlueArchive-Mini`、`kde/BlueArchive-Millennium` 复制到 `~/.icons/`（如需系统级安装到 `/usr/share/icons/`，可加 `--system` 参数；卸载使用 `./install-kde.sh --uninstall`）。
 2. 在 **KDE 系统设置 → 外观 / 颜色和主题 → 光标** 中选择对应主题，或在终端中运行：
    ```bash
    plasma-apply-cursortheme BlueArchive
