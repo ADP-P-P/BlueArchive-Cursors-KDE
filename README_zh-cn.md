@@ -1,4 +1,31 @@
-## [EN](https://github.com/makipom/BlueArchive-Cursors/blob/main/README.md) ❙ 中文 ❙ [日本語](https://github.com/makipom/BlueArchive-Cursors/blob/main/README_jp.md)
+## [EN](README.md) ❙ 中文 ❙ [日本語](https://github.com/makipom/BlueArchive-Cursors/blob/main/README_jp.md)
+
+### KDE Plasma / Linux 移植版（`BlueArchive-Cursors-KDE`）
+
+本仓库为 [`makipom/BlueArchive-Cursors`](https://github.com/makipom/BlueArchive-Cursors) 的 KDE Plasma / XCursor 移植版本。所有 Windows `.cur` 和 `.ani` 光标（含动画帧、帧延迟、热点坐标以及 `24 / 32 / 48 / 64` 多尺寸）均已转换为原生 X11/Wayland `Xcursor` 主题并放置在 `kde/` 目录下：
+
+* `kde/BlueArchive` — **Blue Archive**（普通版）
+* `kde/BlueArchive-Mini` — **Blue Archive Mini**（迷你版）
+* `kde/BlueArchive-Millennium` — **Blue Archive (Millennium Edition)**（千年版）
+* `kde/extras/` — 额外转换的可选/实验性光标（`Experimental/`、`Millennium-Optional/`）
+
+#### KDE 安装方法
+1. 克隆本仓库后直接运行安装脚本：
+   ```bash
+   ./install-kde.sh
+   ```
+   也可手动将 `kde/BlueArchive`、`kde/BlueArchive-Mini`、`kde/BlueArchive-Millennium` 复制到 `~/.local/share/icons/`（如需系统级安装到 `/usr/share/icons/`，可加 `--system` 参数；卸载使用 `./install-kde.sh --uninstall`）。
+2. 在 **KDE 系统设置 → 外观 / 颜色和主题 → 光标** 中选择对应主题，或在终端中运行：
+   ```bash
+   plasma-apply-cursortheme BlueArchive
+   # 或 BlueArchive-Mini / BlueArchive-Millennium
+   ```
+3. *（可选）* 如需从原始 `.cur`/`.ani` 文件重新生成全部 KDE 光标主题（需要 Python 3 和 Pillow）：
+   ```bash
+   python3 scripts/build_kde_cursors.py
+   ```
+
+---
 
 ![cursorshoukai-github2 2_20230814](https://github.com/makipom/BlueArchive-Cursors/assets/118981482/0bd49a85-cecb-4559-b06d-7b1e3f43427c)
 
