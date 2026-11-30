@@ -1,4 +1,41 @@
-## [EN](https://github.com/makipom/BlueArchive-Cursors/blob/main/README.md) ❙ [中文](https://github.com/makipom/BlueArchive-Cursors/blob/main/README_zh-cn.md) ❙ 日本語
+## [EN](README.md) ❙ [中文](README_zh-cn.md) ❙ 日本語
+
+### KDE Plasma / Linux 移植版 (`BlueArchive-Cursors-KDE`)
+
+本リポジトリは [`makipom/BlueArchive-Cursors`](https://github.com/makipom/BlueArchive-Cursors) の KDE Plasma / XCursor 移植版です。すべての Windows `.cur` / `.ani` カーソル（アニメーション、フレーム間隔、ホットスポットを含む）を `kde/` 配下の KDE Plasma カーソルテーマに変換しています：
+
+* **SVG ベクター + 高解像度ビットマップ版（KDE Plasma 6 / HiDPI 環境推奨）：**
+  * `kde/BlueArchive-SVG` — **Blue Archive (SVG)**（`cursors_scalable/` ベクター + `24 / 32 / 48 / 64 / 96` Xcursor）
+  * `kde/BlueArchive-Mini-SVG` — **Blue Archive Mini (SVG)**（`cursors_scalable/` ベクター + `24 / 32 / 48 / 64 / 96` Xcursor）
+* **オリジナルビットマップ変換版：**
+  * `kde/BlueArchive` — **Blue Archive**（元 32px ビットマップから変換）
+  * `kde/BlueArchive-Mini` — **Blue Archive Mini**（元 32px ミニ版から変換）
+  * `kde/BlueArchive-Millennium` — **Blue Archive (Millennium Edition)**（ミレニアム版 64px）
+* `kde/extras/` — 変換済みの追加・実験的カーソル（`Experimental/`、`Millennium-Optional/`）
+
+#### KDE インストール方法
+1. 本リポジトリをクローン後、日/英/中対応の対話型インストーラーを実行します（`↑`/`↓` で移動、`Space` で選択、`l` で言語切替、`Enter` で確定）：
+   ```bash
+   ./install-kde.sh
+   ```
+   主なオプション：
+   * `./install-kde.sh --all` — 全 5 テーマを非対話でインストール
+   * `./install-kde.sh --theme BlueArchive-SVG` — 指定したテーマのみインストール（複数回指定可）
+   * `./install-kde.sh --lang <ja|en|zh>` — 表示言語を指定（未指定時は自動判定）
+   * `./install-kde.sh --system` — `~/.icons/` の代わりに `/usr/share/icons/` へインストール
+   * `./install-kde.sh --uninstall` — 対話型（または `--all` / `--theme`）でアンインストール
+2. **KDE システム設定 → 外観 / 色とテーマ → カーソル** からテーマを選択するか、端末で以下を実行します：
+   ```bash
+   plasma-apply-cursortheme BlueArchive-SVG
+   # または BlueArchive-Mini-SVG / BlueArchive / BlueArchive-Mini / BlueArchive-Millennium
+   ```
+3. *（任意）* ソースからテーマを再生成する場合：
+   ```bash
+   python3 scripts/build_kde_cursors.py                      # ビットマップ版と extras（Pillow が必要）
+   QT_QPA_PLATFORM=offscreen python3 scripts/build_svg_cursors.py  # SVG ベクター・高解像度版（PySide6 が必要）
+   ```
+
+---
 
 ![cursorshoukai-github2 2_20230814](https://github.com/makipom/BlueArchive-Cursors/assets/118981482/0bd49a85-cecb-4559-b06d-7b1e3f43427c)
 

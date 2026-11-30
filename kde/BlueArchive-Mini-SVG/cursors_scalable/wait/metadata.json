@@ -1,0 +1,93 @@
+[
+    {
+        "filename": "wait-00.svg",
+        "delay": 17,
+        "hotspot_x": 15.65,
+        "hotspot_y": 15.65,
+        "nominal_size": 32
+    },
+    {
+        "filename": "wait-01.svg",
+        "delay": 17,
+        "hotspot_x": 15.65,
+        "hotspot_y": 15.65,
+        "nominal_size": 32
+    },
+    {
+        "filename": "wait-02.svg",
+        "delay": 33,
+        "hotspot_x": 15.65,
+        "hotspot_y": 15.65,
+        "nominal_size": 32
+    },
+    {
+        "filename": "wait-03.svg",
+        "delay": 33,
+        "hotspot_x": 15.65,
+        "hotspot_y": 15.65,
+        "nominal_size": 32
+    },
+    {
+        "filename": "wait-04.svg",
+        "delay": 33,
+        "hotspot_x": 15.65,
+        "hotspot_y": 15.65,
+        "nominal_size": 32
+    },
+    {
+        "filename": "wait-05.svg",
+        "delay": 33,
+        "hotspot_x": 15.65,
+        "hotspot_y": 15.65,
+        "nominal_size": 32
+    },
+    {
+        "filename": "wait-06.svg",
+        "delay": 33,
+        "hotspot_x": 15.65,
+        "hotspot_y": 15.65,
+        "nominal_size": 32
+    },
+    {
+        "filename": "wait-07.svg",
+        "delay": 33,
+        "hotspot_x": 15.65,
+        "hotspot_y": 15.65,
+        "nominal_size": 32
+    },
+    {
+        "filename": "wait-08.svg",
+        "delay": 33,
+        "hotspot_x": 15.65,
+        "hotspot_y": 15.65,
+        "nominal_size": 32
+    },
+    {
+        "filename": "wait-09.svg",
+        "delay": 33,
+        "hotspot_x": 15.65,
+        "hotspot_y": 15.65,
+        "nominal_size": 32
+    },
+    {
+        "filename": "wait-10.svg",
+        "delay": 33,
+        "hotspot_x": 15.65,
+        "hotspot_y": 15.65,
+        "nominal_size": 32
+    },
+    {
+        "filename": "wait-11.svg",
+        "delay": 17,
+        "hotspot_x": 15.65,
+        "hotspot_y": 15.65,
+        "nominal_size": 32
+    },
+    {
+        "filename": "wait-00.svg",
+        "delay": 17,
+        "hotspot_x": 15.65,
+        "hotspot_y": 15.65,
+        "nominal_size": 32
+    }
+]

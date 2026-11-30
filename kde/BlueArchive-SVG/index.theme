@@ -1,0 +1,4 @@
+[Icon Theme]
+Name=Blue Archive (SVG)
+Comment=Blue Archive vector cursor theme for KDE Plasma (ported from makipom/BlueArchive-Cursors)
+Inherits=breeze_cursors

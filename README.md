@@ -1,29 +1,38 @@
-## EN ❙ [中文](README_zh-cn.md) ❙ [日本語](https://github.com/makipom/BlueArchive-Cursors/blob/main/README_jp.md)
+## EN ❙ [中文](README_zh-cn.md) ❙ [日本語](README_jp.md)
 
 ### KDE Plasma / Linux Port (`BlueArchive-Cursors-KDE`)
 
-This repository is the KDE Plasma / XCursor port of [`makipom/BlueArchive-Cursors`](https://github.com/makipom/BlueArchive-Cursors). All Windows `.cur` and `.ani` cursors (including animations, frame timings, hotspots, and multi-DPI sizes `24 / 32 / 48 / 64`) have been converted into native X11/Wayland `Xcursor` themes under `kde/`:
+This repository is the KDE Plasma / XCursor port of [`makipom/BlueArchive-Cursors`](https://github.com/makipom/BlueArchive-Cursors). All Windows `.cur` and `.ani` cursors (including animations, frame timings, and hotspots) have been converted into KDE Plasma cursor themes under `kde/`:
 
-* `kde/BlueArchive` — **Blue Archive** (Regular Edition)
-* `kde/BlueArchive-Mini` — **Blue Archive Mini**
-* `kde/BlueArchive-Millennium` — **Blue Archive (Millennium Edition)**
+* **SVG Vector + High-DPI Editions (Recommended for KDE Plasma 6 / HiDPI):**
+  * `kde/BlueArchive-SVG` — **Blue Archive (SVG)** (`cursors_scalable/` vector + `24 / 32 / 48 / 64 / 96` Xcursor)
+  * `kde/BlueArchive-Mini-SVG` — **Blue Archive Mini (SVG)** (`cursors_scalable/` vector + `24 / 32 / 48 / 64 / 96` Xcursor)
+* **Original Bitmap Editions:**
+  * `kde/BlueArchive` — **Blue Archive** (converted from original 32px `.cur`/`.ani`)
+  * `kde/BlueArchive-Mini` — **Blue Archive Mini** (converted from original 32px `.cur`/`.ani`)
+  * `kde/BlueArchive-Millennium` — **Blue Archive (Millennium Edition)** (64px)
 * `kde/extras/` — Converted optional & experimental cursors (`Experimental/`, `Millennium-Optional/`)
 
 #### KDE Installation
-1. Clone this repository and run the installer script:
+1. Clone this repository and run the trilingual (EN/ZH/JA) interactive installer (`↑`/`↓` to navigate, `Space` to toggle, `l` to switch language, `Enter` to confirm):
    ```bash
    ./install-kde.sh
    ```
-   Or manually copy `kde/BlueArchive`, `kde/BlueArchive-Mini`, and `kde/BlueArchive-Millennium` into `~/.icons/` (or pass `--system` to install to `/usr/share/icons/`).
-   Use `./install-kde.sh --uninstall` to remove them.
+   Useful options:
+   * `./install-kde.sh --all` — install all 5 themes non-interactively
+   * `./install-kde.sh --theme BlueArchive-SVG` — install specific theme(s)
+   * `./install-kde.sh --lang <en|zh|ja>` — force UI language (auto-detected by default)
+   * `./install-kde.sh --system` — target `/usr/share/icons/` instead of `~/.icons/`
+   * `./install-kde.sh --uninstall` — interactive (or `--all` / `--theme`) uninstall
 2. Select the theme in **KDE System Settings → Appearance / Colors & Themes → Cursors**, or apply from the terminal:
    ```bash
-   plasma-apply-cursortheme BlueArchive
-   # or BlueArchive-Mini / BlueArchive-Millennium
+   plasma-apply-cursortheme BlueArchive-SVG
+   # or BlueArchive-Mini-SVG / BlueArchive / BlueArchive-Mini / BlueArchive-Millennium
    ```
-3. *(Optional)* Rebuild all KDE cursor themes from the Windows `.cur`/`.ani` sources (requires Python 3 and Pillow):
+3. *(Optional)* Rebuild the themes from source:
    ```bash
-   python3 scripts/build_kde_cursors.py
+   python3 scripts/build_kde_cursors.py                      # Original bitmap themes + extras (requires Pillow)
+   QT_QPA_PLATFORM=offscreen python3 scripts/build_svg_cursors.py  # SVG vector + HiDPI themes (requires PySide6)
    ```
 
 ---
