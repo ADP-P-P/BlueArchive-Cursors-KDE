@@ -21,8 +21,170 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
 KDE_OUT_ROOT = REPO_ROOT / "kde"
 
-sys.path.insert(0, str(SCRIPT_DIR))
-from build_kde_cursors import ROLE_MAP  # noqa: E402
+# Complete primary cursor -> alias mapping for BlueArchive SVG themes,
+# covering all KDE Breeze, X11, GTK/Qt, and Wayland cursor-shape-v1 roles.
+SVG_ROLE_MAP: dict[str, list[str]] = {
+    "default": [
+        "left_ptr",
+        "arrow",
+        "top_left_arrow",
+        "wayland-cursor",
+        "x-cursor",
+    ],
+    "right_ptr": [],
+    "copy": [
+        "dnd-copy",
+        "1081e37283d90000800003c07f3ef6bf",
+        "6407b0e94181790501fd1e167b474872",
+        "b66166c04f8c3109214a4fbd64a50fc8",
+    ],
+    "alias": [
+        "link",
+        "dnd-link",
+        "3085a0e285430894940527032f8b26df",
+        "640fb0e74195791501fd1ed57b41487f",
+        "a2a266d0498c3104214a47bd64ab0fc8",
+    ],
+    "context-menu": [],
+    "dnd-ask": [],
+    "no-drop": [
+        "dnd-no-drop",
+        "forbidden",
+    ],
+    "help": [
+        "question_arrow",
+        "whats_this",
+        "left_ptr_help",
+        "5c6cd98b3f3ebcb1f9c7f1c204630408",
+        "d9ce0ab605698f320427677b458ad60b",
+    ],
+    "progress": [
+        "left_ptr_watch",
+        "half-busy",
+        "00000000000000020006000e7e9ffc3f",
+        "08e8e1c95fe2fc01f976f1e063a24ccd",
+        "3ecb610c1bf2410f44200f48c40d3599",
+    ],
+    "wait": [
+        "watch",
+    ],
+    "text": [
+        "xterm",
+        "ibeam",
+    ],
+    "vertical-text": [],
+    "not-allowed": [
+        "circle",
+        "crossed_circle",
+        "03b6e0fcb3499374a867c041f52298f0",
+    ],
+    "size_ver": [
+        "size-ver",
+        "ns-resize",
+        "n-resize",
+        "s-resize",
+        "v_double_arrow",
+        "sb_v_double_arrow",
+        "top_side",
+        "bottom_side",
+        "double_arrow",
+        "00008160000006810000408080010102",
+        "2870a09082c103050810ffdffffe0204",
+    ],
+    "size_hor": [
+        "size-hor",
+        "ew-resize",
+        "e-resize",
+        "w-resize",
+        "h_double_arrow",
+        "sb_h_double_arrow",
+        "left_side",
+        "right_side",
+        "028006030e0e7ebffc7f7070c0600140",
+    ],
+    "size_fdiag": [
+        "size-fdiag",
+        "nwse-resize",
+        "nw-resize",
+        "se-resize",
+        "top_left_corner",
+        "bottom_right_corner",
+        "bd_double_arrow",
+        "c7088f0f3e6c8088236ef8e1e3e70000",
+    ],
+    "size_bdiag": [
+        "size-bdiag",
+        "nesw-resize",
+        "ne-resize",
+        "sw-resize",
+        "top_right_corner",
+        "bottom_left_corner",
+        "fd_double_arrow",
+        "fcf1c3c7cd4491d801f1e1c78f100000",
+    ],
+    "col-resize": [
+        "split_h",
+        "14fef782d02440884392942c11205230",
+    ],
+    "row-resize": [
+        "split_v",
+    ],
+    "fleur": [
+        "size_all",
+        "move",
+    ],
+    "all-scroll": [],
+    "pointer": [
+        "hand",
+        "hand1",
+        "hand2",
+        "pointing_hand",
+        "9d800788f1b08800ae810202380a0822",
+        "e29285e634086352946a0e7090d73106",
+    ],
+    "grab": [
+        "openhand",
+    ],
+    "grabbing": [
+        "closedhand",
+        "dnd-move",
+        "dnd-none",
+        "4498f0e0c1937ffe01fd06f973665830",
+        "9081237383d90e509aa00f00170e968f",
+        "fcf21c00b30f7e3f83fe0dfd12e71cff",
+    ],
+    "crosshair": [
+        "cross",
+        "tcross",
+        "cross_reverse",
+        "diamond_cross",
+    ],
+    "cell": [
+        "plus",
+    ],
+    "pencil": [
+        "draft",
+        "draft_large",
+        "draft_small",
+    ],
+    "color-picker": [],
+    "center_ptr": [
+        "up-arrow",
+        "sb_up_arrow",
+    ],
+    "down-arrow": [
+        "sb_down_arrow",
+    ],
+    "left-arrow": [
+        "sb_left_arrow",
+    ],
+    "right-arrow": [
+        "sb_right_arrow",
+    ],
+    "zoom-in": [],
+    "zoom-out": [],
+    "pirate": [],
+}
 
 BLUE = "#128afa"
 WHITE = "#ffffff"
@@ -164,6 +326,8 @@ def clip_polygon_convex(
 
 POINTER_PTS = [(4.4, 0.9), (24.4, 14.9), (7.0, 25.2)]
 POINTER_PATH, POINTER_CLIP_POLY = rounded_polygon_geometry(POINTER_PTS, [1.8, 2.2, 2.1])
+POINTER_SMALL_PTS = [(3.2, 0.8), (20.8, 13.0), (5.5, 22.0)]
+POINTER_SMALL_PATH, _ = rounded_polygon_geometry(POINTER_SMALL_PTS, [1.5, 1.9, 1.8])
 PILL_CLIP_POLY = pill_polygon(13.0, 1.0, 6.0, 30.0)
 
 
@@ -398,6 +562,362 @@ def svg_text_frame(frame_idx: int, scale: float) -> str:
     return wrap_svg(sh + "".join(fg_parts), defs=SHADOW_FILTER, scale=scale)
 
 
+def svg_vertical_text_frame(frame_idx: int, scale: float) -> str:
+    sh = (
+        '<rect x="1" y="13" width="30" height="6" rx="3" transform="translate(-0.5, 1.4)" '
+        'fill="#000000" opacity="0.22" filter="url(#shadow)"/>'
+    )
+    fg_parts = [f'<rect x="13" y="1" width="6" height="30" rx="3" fill="{WHITE}"/>']
+    if frame_idx > 0:
+        u = frame_idx / 20.0
+        wave_y = 35.0 - u * 39.0
+        edge_fade = math.sin(min(1.0, u) * math.pi) ** 0.45
+        for idx, (pts_str, _cx, cy) in enumerate(TEXT_TRIS_CLIPPED):
+            jitter = ((idx * 37) % 7 - 3) * 0.55
+            dist = abs((cy + jitter) - wave_y)
+            alpha = min(0.95, math.exp(-(dist * dist) / (2.0 * 4.4 * 4.4)) * 0.95 * edge_fade)
+            if alpha > 0.03:
+                fg_parts.append(f'<polygon points="{pts_str}" fill="{BLUE}" fill-opacity="{alpha:.3f}"/>')
+    fg = f'<g transform="rotate(90 16 16)">{"".join(fg_parts)}</g>'
+    return wrap_svg(sh + fg, defs=SHADOW_FILTER, scale=scale)
+
+
+def _badge_pointer_base(badge_sh: str, badge_fg: str, scale: float) -> str:
+    sh = (
+        '<g transform="translate(-0.6, 1.8)" opacity="0.24" filter="url(#shadow)">'
+        f'<path d="{POINTER_SMALL_PATH}" fill="#000000"/>'
+        f"{badge_sh}"
+        "</g>"
+    )
+    fg = f'<path d="{POINTER_SMALL_PATH}" fill="{WHITE}"/>' + badge_fg
+    return wrap_svg(sh + fg, defs=SHADOW_FILTER_SOFT, scale=scale)
+
+
+def svg_right_ptr(scale: float) -> str:
+    body = (
+        '<g transform="translate(32, 0) scale(-1, 1)">'
+        f'<path d="{POINTER_PATH}" transform="translate(0.7, 2.1)" '
+        'fill="#000000" opacity="0.24" filter="url(#shadow)"/>'
+        f'<path d="{POINTER_PATH}" fill="{WHITE}"/>'
+        "</g>"
+    )
+    return wrap_svg(body, defs=SHADOW_FILTER_SOFT, scale=scale)
+
+
+def svg_copy(scale: float) -> str:
+    bx, by, br = 22.8, 23.6, 6.2
+    badge_sh = f'<circle cx="{bx}" cy="{by}" r="{br}" fill="#000000"/>'
+    badge_fg = (
+        f'<circle cx="{bx}" cy="{by}" r="{br}" fill="{BLUE}"/>'
+        f'<rect x="{bx - 1.15:.2f}" y="{by - 3.6:.2f}" width="2.3" height="7.2" rx="1.15" fill="{WHITE}"/>'
+        f'<rect x="{bx - 3.6:.2f}" y="{by - 1.15:.2f}" width="7.2" height="2.3" rx="1.15" fill="{WHITE}"/>'
+    )
+    return _badge_pointer_base(badge_sh, badge_fg, scale=scale)
+
+
+def svg_alias(scale: float) -> str:
+    bx, by, br = 22.8, 23.6, 6.2
+    badge_sh = f'<circle cx="{bx}" cy="{by}" r="{br}" fill="#000000"/>'
+    arrow_curve = (
+        '<path d="M 19.4 26.2 Q 19.8 22.2 24.6 22.2" fill="none" '
+        f'stroke="{WHITE}" stroke-width="2.0" stroke-linecap="round"/>'
+        '<path d="M 22.8 20.0 L 25.7 22.2 L 22.8 24.4" fill="none" '
+        f'stroke="{WHITE}" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>'
+    )
+    badge_fg = f'<circle cx="{bx}" cy="{by}" r="{br}" fill="{BLUE}"/>{arrow_curve}'
+    return _badge_pointer_base(badge_sh, badge_fg, scale=scale)
+
+
+def svg_context_menu(scale: float) -> str:
+    card_pts = [(16.8, 17.6), (29.2, 17.6), (29.2, 27.6), (26.6, 29.8), (16.8, 29.8)]
+    card_path, _ = rounded_polygon_geometry(card_pts, [2.0, 2.0, 1.2, 1.2, 2.0])
+    badge_sh = f'<path d="{card_path}" fill="#000000"/>'
+    badge_fg = (
+        f'<path d="{card_path}" fill="{BLUE}"/>'
+        f'<rect x="19.3" y="20.4" width="7.4" height="1.7" rx="0.85" fill="{WHITE}"/>'
+        f'<rect x="19.3" y="23.2" width="7.4" height="1.7" rx="0.85" fill="{WHITE}"/>'
+        f'<rect x="19.3" y="26.0" width="5.2" height="1.7" rx="0.85" fill="{WHITE}"/>'
+    )
+    return _badge_pointer_base(badge_sh, badge_fg, scale=scale)
+
+
+def svg_dnd_ask(scale: float) -> str:
+    bx, by, br = 22.8, 23.6, 6.2
+    badge_sh = f'<circle cx="{bx}" cy="{by}" r="{br}" fill="#000000"/>'
+    q_path = (
+        "M 20.8 21.1 C 20.8 19.6 21.7 18.9 22.9 18.9 "
+        "C 24.1 18.9 24.9 19.6 24.9 20.7 "
+        "C 24.9 21.7 24.1 22.2 23.4 22.7 "
+        "C 22.9 23.0 22.8 23.4 22.8 23.9"
+    )
+    badge_fg = (
+        f'<circle cx="{bx}" cy="{by}" r="{br}" fill="{BLUE}"/>'
+        f'<path d="{q_path}" fill="none" stroke="{WHITE}" stroke-width="1.9" stroke-linecap="round"/>'
+        f'<circle cx="22.8" cy="26.4" r="1.15" fill="{WHITE}"/>'
+    )
+    return _badge_pointer_base(badge_sh, badge_fg, scale=scale)
+
+
+def svg_no_drop(scale: float) -> str:
+    bx, by, br = 22.8, 23.6, 6.2
+    badge_sh = f'<circle cx="{bx}" cy="{by}" r="{br}" fill="#000000"/>'
+    badge_fg = (
+        f'<circle cx="{bx}" cy="{by}" r="{br}" fill="{BLUE}"/>'
+        f'<circle cx="{bx}" cy="{by}" r="3.6" fill="none" stroke="{WHITE}" stroke-width="1.7"/>'
+        f'<line x1="{bx - 2.5:.2f}" y1="{by + 2.5:.2f}" x2="{bx + 2.5:.2f}" y2="{by - 2.5:.2f}" '
+        f'stroke="{WHITE}" stroke-width="1.7" stroke-linecap="butt"/>'
+    )
+    return _badge_pointer_base(badge_sh, badge_fg, scale=scale)
+
+
+def svg_zoom_in(scale: float) -> str:
+    lens_cx, lens_cy, lens_r = 12.6, 12.6, 8.2
+    handle = (
+        '<line x1="18.9" y1="18.9" x2="27.4" y2="27.4" '
+        'stroke="__COL__" stroke-width="4.8" stroke-linecap="round"/>'
+    )
+    ring = (
+        f'<circle cx="{lens_cx}" cy="{lens_cy}" r="{lens_r}" '
+        'fill="none" stroke="__COL__" stroke-width="3.6"/>'
+    )
+    plus = (
+        '<rect x="11.3" y="8.4" width="2.6" height="8.4" rx="1.3" fill="__COL__"/>'
+        '<rect x="8.4" y="11.3" width="8.4" height="2.6" rx="1.3" fill="__COL__"/>'
+    )
+    sh = (
+        '<g transform="translate(-0.5, 1.5)" opacity="0.24" filter="url(#shadow)">'
+        f'{handle.replace("__COL__", "#000000")}'
+        f'{ring.replace("__COL__", "#000000")}'
+        f'{plus.replace("__COL__", "#000000")}'
+        "</g>"
+    )
+    fg = (
+        handle.replace("__COL__", BLUE)
+        + ring.replace("__COL__", WHITE)
+        + plus.replace("__COL__", BLUE)
+    )
+    return wrap_svg(sh + fg, defs=SHADOW_FILTER, scale=scale)
+
+
+def svg_zoom_out(scale: float) -> str:
+    lens_cx, lens_cy, lens_r = 12.6, 12.6, 8.2
+    handle = (
+        '<line x1="18.9" y1="18.9" x2="27.4" y2="27.4" '
+        'stroke="__COL__" stroke-width="4.8" stroke-linecap="round"/>'
+    )
+    ring = (
+        f'<circle cx="{lens_cx}" cy="{lens_cy}" r="{lens_r}" '
+        'fill="none" stroke="__COL__" stroke-width="3.6"/>'
+    )
+    minus = '<rect x="8.4" y="11.3" width="8.4" height="2.6" rx="1.3" fill="__COL__"/>'
+    sh = (
+        '<g transform="translate(-0.5, 1.5)" opacity="0.24" filter="url(#shadow)">'
+        f'{handle.replace("__COL__", "#000000")}'
+        f'{ring.replace("__COL__", "#000000")}'
+        f'{minus.replace("__COL__", "#000000")}'
+        "</g>"
+    )
+    fg = (
+        handle.replace("__COL__", BLUE)
+        + ring.replace("__COL__", WHITE)
+        + minus.replace("__COL__", BLUE)
+    )
+    return wrap_svg(sh + fg, defs=SHADOW_FILTER, scale=scale)
+
+
+def svg_dir_arrow(angle_deg: float, scale: float) -> str:
+    arrow_d = (
+        "M 15.35 2.55 Q 16.0 1.65 16.65 2.55 "
+        "L 21.1 9.55 Q 21.55 10.25 20.65 10.25 "
+        "L 18.65 10.25 L 18.65 28.0 A 2.65 2.65 0 0 1 13.35 28.0 "
+        "L 13.35 10.25 L 11.35 10.25 Q 10.45 10.25 10.9 9.55 Z"
+    )
+    sh = (
+        '<g transform="translate(-0.5, 1.5)" opacity="0.23" filter="url(#shadow)">'
+        f'<path d="{arrow_d}" fill="#000000" transform="rotate({angle_deg:.1f} 16 16)"/>'
+        "</g>"
+    )
+    fg = f'<path d="{arrow_d}" fill="{BLUE}" transform="rotate({angle_deg:.1f} 16 16)"/>'
+    return wrap_svg(sh + fg, defs=SHADOW_FILTER, scale=scale)
+
+
+def svg_pirate(scale: float) -> str:
+    cx, cy, r = 16.0, 16.0, 11.2
+    arcs = []
+    for base_deg in (0, 90, 180, 270):
+        a1 = math.radians(base_deg + 16)
+        a2 = math.radians(base_deg + 74)
+        x1, y1 = cx + r * math.cos(a1), cy + r * math.sin(a1)
+        x2, y2 = cx + r * math.cos(a2), cy + r * math.sin(a2)
+        arcs.append(
+            f'<path d="M {x1:.3f} {y1:.3f} A {r:.3f} {r:.3f} 0 0 1 {x2:.3f} {y2:.3f}" '
+            'fill="none" stroke="__COL__" stroke-width="3.2" stroke-linecap="round"/>'
+        )
+    arcs_str = "".join(arcs)
+    cross_x = (
+        '<g transform="rotate(45 16 16)">'
+        '<rect x="13.8" y="8.6" width="4.4" height="14.8" rx="2.2" fill="__COL__"/>'
+        '<rect x="8.6" y="13.8" width="14.8" height="4.4" rx="2.2" fill="__COL__"/>'
+        "</g>"
+    )
+    sh = (
+        '<g transform="translate(-0.5, 1.5)" opacity="0.24" filter="url(#shadow)">'
+        f'{arcs_str.replace("__COL__", "#000000")}'
+        f'{cross_x.replace("__COL__", "#000000")}'
+        "</g>"
+    )
+    fg = arcs_str.replace("__COL__", WHITE) + cross_x.replace("__COL__", BLUE)
+    return wrap_svg(sh + fg, defs=SHADOW_FILTER, scale=scale)
+
+
+def svg_grab(scale: float) -> str:
+    fingers_and_palm = (
+        '<rect x="9.8" y="4.8" width="3.5" height="11.8" rx="1.75" fill="__COL__"/>'
+        '<rect x="14.0" y="3.2" width="3.5" height="13.4" rx="1.75" fill="__COL__"/>'
+        '<rect x="18.2" y="4.5" width="3.5" height="12.1" rx="1.75" fill="__COL__"/>'
+        '<rect x="22.4" y="7.8" width="3.3" height="10.2" rx="1.65" fill="__COL__"/>'
+        '<rect x="5.6" y="13.2" width="3.6" height="9.0" rx="1.8" transform="rotate(-32 7.4 17.7)" fill="__COL__"/>'
+        '<rect x="9.8" y="13.2" width="15.9" height="10.6" rx="4.2" fill="__COL__"/>'
+    )
+    cuff = '<rect x="11.2" y="25.0" width="13.1" height="3.6" rx="1.8" fill="__COL__"/>'
+    sh = (
+        '<g transform="translate(-0.5, 1.5)" opacity="0.23" filter="url(#shadow)">'
+        f'{fingers_and_palm.replace("__COL__", "#000000")}'
+        f'{cuff.replace("__COL__", "#000000")}'
+        "</g>"
+    )
+    fg = fingers_and_palm.replace("__COL__", WHITE) + cuff.replace("__COL__", BLUE)
+    return wrap_svg(sh + fg, defs=SHADOW_FILTER, scale=scale)
+
+
+def svg_grabbing(scale: float) -> str:
+    fist = (
+        '<rect x="9.6" y="9.8" width="3.6" height="7.4" rx="1.8" fill="__COL__"/>'
+        '<rect x="13.8" y="8.8" width="3.6" height="8.4" rx="1.8" fill="__COL__"/>'
+        '<rect x="18.0" y="9.4" width="3.6" height="7.8" rx="1.8" fill="__COL__"/>'
+        '<rect x="22.2" y="10.8" width="3.3" height="6.6" rx="1.65" fill="__COL__"/>'
+        '<rect x="7.4" y="13.4" width="18.1" height="10.0" rx="4.4" fill="__COL__"/>'
+    )
+    cuff = '<rect x="10.6" y="24.8" width="13.2" height="3.6" rx="1.8" fill="__COL__"/>'
+    grooves = (
+        f'<rect x="13.1" y="11.2" width="1.1" height="3.2" rx="0.55" fill="{WHITE}" opacity="0.88"/>'
+        f'<rect x="17.3" y="10.8" width="1.1" height="3.4" rx="0.55" fill="{WHITE}" opacity="0.88"/>'
+        f'<rect x="21.5" y="11.6" width="1.1" height="3.0" rx="0.55" fill="{WHITE}" opacity="0.88"/>'
+    )
+    sh = (
+        '<g transform="translate(-0.5, 1.5)" opacity="0.23" filter="url(#shadow)">'
+        f'{fist.replace("__COL__", "#000000")}'
+        f'{cuff.replace("__COL__", "#000000")}'
+        "</g>"
+    )
+    fg = fist.replace("__COL__", BLUE) + grooves + cuff.replace("__COL__", WHITE)
+    return wrap_svg(sh + fg, defs=SHADOW_FILTER, scale=scale)
+
+
+def svg_color_picker(scale: float) -> str:
+    full_sil = (
+        "M 13.0 5.4 A 3.0 3.0 0 0 1 19.0 5.4 "
+        "L 19.0 10.6 L 20.6 10.6 A 1.3 1.3 0 0 1 20.6 13.2 L 18.6 13.2 "
+        "L 18.6 22.8 L 16.8 29.2 A 0.8 0.8 0 0 1 15.2 29.2 L 13.4 22.8 "
+        "L 13.4 13.2 L 11.4 13.2 A 1.3 1.3 0 0 1 11.4 10.6 L 13.0 10.6 Z"
+    )
+    bulb = "M 13.0 10.6 L 13.0 5.4 A 3.0 3.0 0 0 1 19.0 5.4 L 19.0 10.6 Z"
+    collar = f'<rect x="10.2" y="10.6" width="11.6" height="2.6" rx="1.3" fill="{BLUE}"/>'
+    tube_top = f'<rect x="13.4" y="13.2" width="5.2" height="5.2" fill="{WHITE}"/>'
+    tube_liq = f'<rect x="13.4" y="18.4" width="5.2" height="4.4" fill="{BLUE}"/>'
+    tip = "M 13.4 22.8 L 18.6 22.8 L 16.8 29.2 A 0.8 0.8 0 0 1 15.2 29.2 Z"
+    sh = (
+        '<g transform="translate(-0.5, 1.4)" opacity="0.22" filter="url(#shadow)">'
+        f'<path d="{full_sil}" fill="#000000" transform="rotate(45 16 16)"/>'
+        "</g>"
+    )
+    fg = (
+        '<g transform="rotate(45 16 16)">'
+        f'<path d="{bulb}" fill="{BLUE}"/>'
+        f"{collar}{tube_top}{tube_liq}"
+        f'<path d="{tip}" fill="{WHITE}"/>'
+        "</g>"
+    )
+    return wrap_svg(sh + fg, defs=SHADOW_FILTER, scale=scale)
+
+
+def svg_all_scroll(scale: float) -> str:
+    up_tri, _ = rounded_polygon_geometry([(16.0, 2.0), (21.2, 9.2), (10.8, 9.2)], [1.4, 1.2, 1.2])
+    right_tri, _ = rounded_polygon_geometry([(30.0, 16.0), (22.8, 21.2), (22.8, 10.8)], [1.4, 1.2, 1.2])
+    down_tri, _ = rounded_polygon_geometry([(16.0, 30.0), (10.8, 22.8), (21.2, 22.8)], [1.4, 1.2, 1.2])
+    left_tri, _ = rounded_polygon_geometry([(2.0, 16.0), (9.2, 10.8), (9.2, 21.2)], [1.4, 1.2, 1.2])
+    sh = (
+        '<g transform="translate(-0.5, 1.5)" opacity="0.23" filter="url(#shadow)">'
+        f'<path d="{up_tri}" fill="#000000"/>'
+        f'<path d="{right_tri}" fill="#000000"/>'
+        f'<path d="{down_tri}" fill="#000000"/>'
+        f'<path d="{left_tri}" fill="#000000"/>'
+        '<circle cx="16" cy="16" r="3.4" fill="#000000"/>'
+        "</g>"
+    )
+    fg = (
+        f'<path d="{up_tri}" fill="{BLUE}"/>'
+        f'<path d="{right_tri}" fill="{BLUE}"/>'
+        f'<path d="{down_tri}" fill="{WHITE}"/>'
+        f'<path d="{left_tri}" fill="{WHITE}"/>'
+        f'<circle cx="16" cy="16" r="3.4" fill="{BLUE}"/>'
+    )
+    return wrap_svg(sh + fg, defs=SHADOW_FILTER, scale=scale)
+
+
+def svg_col_resize(scale: float) -> str:
+    left_tri, _ = rounded_polygon_geometry([(2.0, 16.0), (10.2, 10.2), (10.2, 21.8)], [1.5, 1.3, 1.3])
+    right_tri, _ = rounded_polygon_geometry([(30.0, 16.0), (21.8, 21.8), (21.8, 10.2)], [1.5, 1.3, 1.3])
+    bar = '<rect x="13.5" y="3.2" width="5.0" height="25.6" rx="2.5" fill="__COL__"/>'
+    sh = (
+        '<g transform="translate(-0.5, 1.5)" opacity="0.23" filter="url(#shadow)">'
+        f'{bar.replace("__COL__", "#000000")}'
+        f'<path d="{left_tri}" fill="#000000"/>'
+        f'<path d="{right_tri}" fill="#000000"/>'
+        "</g>"
+    )
+    fg = (
+        bar.replace("__COL__", WHITE)
+        + f'<path d="{left_tri}" fill="{BLUE}"/>'
+        + f'<path d="{right_tri}" fill="{BLUE}"/>'
+    )
+    return wrap_svg(sh + fg, defs=SHADOW_FILTER, scale=scale)
+
+
+def svg_row_resize(scale: float) -> str:
+    up_tri, _ = rounded_polygon_geometry([(16.0, 2.0), (21.8, 10.2), (10.2, 10.2)], [1.5, 1.3, 1.3])
+    down_tri, _ = rounded_polygon_geometry([(16.0, 30.0), (10.2, 21.8), (21.8, 21.8)], [1.5, 1.3, 1.3])
+    bar = '<rect x="3.2" y="13.5" width="25.6" height="5.0" rx="2.5" fill="__COL__"/>'
+    sh = (
+        '<g transform="translate(-0.5, 1.5)" opacity="0.23" filter="url(#shadow)">'
+        f'{bar.replace("__COL__", "#000000")}'
+        f'<path d="{up_tri}" fill="#000000"/>'
+        f'<path d="{down_tri}" fill="#000000"/>'
+        "</g>"
+    )
+    fg = (
+        bar.replace("__COL__", WHITE)
+        + f'<path d="{up_tri}" fill="{BLUE}"/>'
+        + f'<path d="{down_tri}" fill="{BLUE}"/>'
+    )
+    return wrap_svg(sh + fg, defs=SHADOW_FILTER, scale=scale)
+
+
+def svg_cell(scale: float) -> str:
+    sh = (
+        '<g transform="translate(-0.4, 1.4)" opacity="0.22" filter="url(#shadow)">'
+        '<rect x="12.2" y="2.0" width="7.6" height="28.0" rx="2.6" fill="#000000"/>'
+        '<rect x="2.0" y="12.2" width="28.0" height="7.6" rx="2.6" fill="#000000"/>'
+        "</g>"
+    )
+    fg = (
+        f'<rect x="12.2" y="2.0" width="7.6" height="28.0" rx="2.6" fill="{WHITE}"/>'
+        f'<rect x="2.0" y="12.2" width="28.0" height="7.6" rx="2.6" fill="{WHITE}"/>'
+        f'<rect x="13.2" y="13.2" width="5.6" height="5.6" rx="1.4" fill="{BLUE}"/>'
+    )
+    return wrap_svg(sh + fg, defs=SHADOW_FILTER, scale=scale)
+
+
 def svg_progress_frame(frame_idx: int, scale: float) -> str:
     sh = (
         f'<path d="{POINTER_PATH}" transform="translate(-0.7, 2.1)" '
@@ -517,25 +1037,50 @@ def build_theme(dir_name: str, theme_name: str, comment: str, scale: float) -> N
     prog_delays = [max(1, round(2 * 1000 / 60))] * len(prog_seq)
 
     specs: dict[str, tuple[list[str], list[int], list[int], tuple[float, float]]] = {
-        "pointer": ([svg_pointer(WHITE, scale)], [0], [STATIC_DELAY_MS], scale_hot(5.0, 2.0)),
-        "link": ([svg_pointer(BLUE, scale)], [0], [STATIC_DELAY_MS], scale_hot(5.0, 2.0)),
+        "default": ([svg_pointer(WHITE, scale)], [0], [STATIC_DELAY_MS], scale_hot(5.0, 2.0)),
+        "right_ptr": ([svg_right_ptr(scale)], [0], [STATIC_DELAY_MS], scale_hot(27.0, 2.0)),
+        "copy": ([svg_copy(scale)], [0], [STATIC_DELAY_MS], scale_hot(4.0, 1.8)),
+        "alias": ([svg_alias(scale)], [0], [STATIC_DELAY_MS], scale_hot(4.0, 1.8)),
+        "context-menu": ([svg_context_menu(scale)], [0], [STATIC_DELAY_MS], scale_hot(4.0, 1.8)),
+        "dnd-ask": ([svg_dnd_ask(scale)], [0], [STATIC_DELAY_MS], scale_hot(4.0, 1.8)),
+        "no-drop": ([svg_no_drop(scale)], [0], [STATIC_DELAY_MS], scale_hot(4.0, 1.8)),
+        "pointer": ([svg_pointer(BLUE, scale)], [0], [STATIC_DELAY_MS], scale_hot(5.0, 2.0)),
         "help": ([svg_help(scale)], [0], [STATIC_DELAY_MS], scale_hot(5.0, 2.0)),
-        "unavailiable": ([svg_not_allowed(scale)], [0], [STATIC_DELAY_MS], scale_hot(15.5, 15.5)),
-        "vert": ([svg_pill_split(0.0, BLUE, WHITE, scale)], [0], [STATIC_DELAY_MS], scale_hot(15.5, 15.5)),
-        "horz": ([svg_pill_split(90.0, BLUE, WHITE, scale)], [0], [STATIC_DELAY_MS], scale_hot(15.5, 15.5)),
-        "dgn1": ([svg_pill_split(-45.0, BLUE, WHITE, scale)], [0], [STATIC_DELAY_MS], scale_hot(15.5, 15.5)),
-        "dgn2": ([svg_pill_split(45.0, WHITE, BLUE, scale)], [0], [STATIC_DELAY_MS], scale_hot(15.5, 15.5)),
-        "move": ([svg_fleur(scale)], [0], [STATIC_DELAY_MS], scale_hot(15.5, 15.5)),
-        "cross": ([svg_crosshair(scale)], [0], [STATIC_DELAY_MS], scale_hot(15.5, 15.5)),
-        "hand": ([svg_pencil(scale)], [0], [STATIC_DELAY_MS], scale_hot(6.5, 25.5)),
-        "alternate": ([svg_center_ptr(scale)], [0], [STATIC_DELAY_MS], scale_hot(15.5, 2.0)),
-        "busy": ([svg_wait_frame(i, scale) for i in range(12)], wait_seq, wait_delays, scale_hot(15.5, 15.5)),
+        "not-allowed": ([svg_not_allowed(scale)], [0], [STATIC_DELAY_MS], scale_hot(15.5, 15.5)),
+        "size_ver": ([svg_pill_split(0.0, BLUE, WHITE, scale)], [0], [STATIC_DELAY_MS], scale_hot(15.5, 15.5)),
+        "size_hor": ([svg_pill_split(90.0, BLUE, WHITE, scale)], [0], [STATIC_DELAY_MS], scale_hot(15.5, 15.5)),
+        "size_fdiag": ([svg_pill_split(-45.0, BLUE, WHITE, scale)], [0], [STATIC_DELAY_MS], scale_hot(15.5, 15.5)),
+        "size_bdiag": ([svg_pill_split(45.0, WHITE, BLUE, scale)], [0], [STATIC_DELAY_MS], scale_hot(15.5, 15.5)),
+        "col-resize": ([svg_col_resize(scale)], [0], [STATIC_DELAY_MS], scale_hot(16.0, 16.0)),
+        "row-resize": ([svg_row_resize(scale)], [0], [STATIC_DELAY_MS], scale_hot(16.0, 16.0)),
+        "fleur": ([svg_fleur(scale)], [0], [STATIC_DELAY_MS], scale_hot(15.5, 15.5)),
+        "all-scroll": ([svg_all_scroll(scale)], [0], [STATIC_DELAY_MS], scale_hot(16.0, 16.0)),
+        "grab": ([svg_grab(scale)], [0], [STATIC_DELAY_MS], scale_hot(16.0, 16.0)),
+        "grabbing": ([svg_grabbing(scale)], [0], [STATIC_DELAY_MS], scale_hot(16.0, 16.0)),
+        "crosshair": ([svg_crosshair(scale)], [0], [STATIC_DELAY_MS], scale_hot(15.5, 15.5)),
+        "cell": ([svg_cell(scale)], [0], [STATIC_DELAY_MS], scale_hot(16.0, 16.0)),
+        "pencil": ([svg_pencil(scale)], [0], [STATIC_DELAY_MS], scale_hot(6.5, 25.5)),
+        "color-picker": ([svg_color_picker(scale)], [0], [STATIC_DELAY_MS], scale_hot(6.0, 26.0)),
+        "center_ptr": ([svg_center_ptr(scale)], [0], [STATIC_DELAY_MS], scale_hot(15.5, 2.0)),
+        "down-arrow": ([svg_dir_arrow(180.0, scale)], [0], [STATIC_DELAY_MS], scale_hot(15.5, 30.0)),
+        "left-arrow": ([svg_dir_arrow(-90.0, scale)], [0], [STATIC_DELAY_MS], scale_hot(2.0, 15.5)),
+        "right-arrow": ([svg_dir_arrow(90.0, scale)], [0], [STATIC_DELAY_MS], scale_hot(30.0, 15.5)),
+        "zoom-in": ([svg_zoom_in(scale)], [0], [STATIC_DELAY_MS], scale_hot(12.6, 12.6)),
+        "zoom-out": ([svg_zoom_out(scale)], [0], [STATIC_DELAY_MS], scale_hot(12.6, 12.6)),
+        "pirate": ([svg_pirate(scale)], [0], [STATIC_DELAY_MS], scale_hot(16.0, 16.0)),
+        "wait": ([svg_wait_frame(i, scale) for i in range(12)], wait_seq, wait_delays, scale_hot(15.5, 15.5)),
         "text": ([svg_text_frame(i, scale) for i in range(21)], text_seq, text_delays, scale_hot(15.5, 15.5)),
-        "work": ([svg_progress_frame(i, scale) for i in range(41)], prog_seq, prog_delays, scale_hot(5.0, 2.0)),
+        "vertical-text": (
+            [svg_vertical_text_frame(i, scale) for i in range(21)],
+            text_seq,
+            text_delays,
+            scale_hot(15.5, 15.5),
+        ),
+        "progress": ([svg_progress_frame(i, scale) for i in range(41)], prog_seq, prog_delays, scale_hot(5.0, 2.0)),
     }
 
-    for role, (primary_name, aliases) in ROLE_MAP.items():
-        frames_svg, seq_indices, delays_ms, (hx, hy) = specs[role]
+    for primary_name, aliases in SVG_ROLE_MAP.items():
+        frames_svg, seq_indices, delays_ms, (hx, hy) = specs[primary_name]
         sc_dir = scalable_dir / primary_name
         sc_dir.mkdir(parents=True, exist_ok=True)
         meta_entries = []
